@@ -1,0 +1,1 @@
+javac -d out src/lab2/*.java

@@ -1,0 +1,6 @@
+processors=10
+os=Mac OS X 26.6.2 aarch64
+java=Eclipse Adoptium 25.0.4.1+1-LTS
+warmup_rounds=3
+sample_rounds=7
+shuffle_seed=2026
