@@ -1,5 +1,11 @@
 package lab3;
 
+import lab3.stage1.RouteSearch;
+import lab3.stage1.SearchQuery;
+import lab3.stage1.SearchResult;
+import lab3.stage1.SearchRunner;
+import lab3.stage1.SearchRunner.Mode;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
@@ -20,17 +26,17 @@ public final class Stage1Benchmark {
     private static final int SAMPLE_ROUNDS = 7;
     private static final long SHUFFLE_SEED = 2026;
 
-    private record Config(String scenario, Stage1.Mode mode, int threads, int threshold) {}
+    private record Config(String scenario, Mode mode, int threads, int threshold) {}
 
     private record Sample(Config config, int query, int round, long nanos, long routes, int firstFlights) {}
 
-    private final Stage1 stage;
-    private final List<Stage1.Query> queries;
-    private final Map<Integer, Stage1.SearchResult> expected = new HashMap<>();
+    private final RouteSearch search;
+    private final List<SearchQuery> queries;
+    private final Map<Integer, SearchResult> expected = new HashMap<>();
 
     private Stage1Benchmark(Path data) throws IOException {
-        stage = new Stage1(Schedule.open(data.resolve("schedule.bin")));
-        queries = Stage1.readQueries(data.resolve("queries.txt")).stream()
+        search = new RouteSearch(Schedule.open(data.resolve("schedule.bin")));
+        queries = SearchQuery.read(data.resolve("queries.txt")).stream()
                 .filter(query -> QUERY_NUMBERS.contains(query.number()))
                 .toList();
         if (queries.size() != QUERY_NUMBERS.size()) {
@@ -38,27 +44,27 @@ public final class Stage1Benchmark {
         }
     }
 
-    private void checkAnswer(Stage1.Query query, Stage1.SearchResult result) {
-        Stage1.SearchResult reference = expected.putIfAbsent(query.number(), result);
+    private void checkAnswer(SearchQuery query, SearchResult result) {
+        SearchResult reference = expected.putIfAbsent(query.number(), result);
         if (reference != null && !reference.sameAnswer(result)) {
             throw new IllegalStateException("Different results for Q" + query.number());
         }
     }
 
     /** Прогрев и замеры используют один пул для данной конфигурации. */
-    private List<Sample> measure(Config config, List<Stage1.Query> selected) throws Exception {
+    private List<Sample> measure(Config config, List<SearchQuery> selected) throws Exception {
         List<Sample> samples = new ArrayList<>();
-        try (Stage1.Runner runner = stage.new Runner(config.mode(), config.threads(), Math.max(1, config.threshold()))) {
+        try (SearchRunner runner = new SearchRunner(search, config.mode(), config.threads(), Math.max(1, config.threshold()))) {
             for (int round = 0; round < WARMUP_ROUNDS + SAMPLE_ROUNDS; round++) {
                 for (int i = 0; i < selected.size(); i++) {
-                    Stage1.Query query = selected.get((i + round) % selected.size());
+                    SearchQuery query = selected.get((i + round) % selected.size());
                     long start = System.nanoTime();
-                    Stage1.SearchResult result = runner.search(query, null);
+                    SearchResult result = runner.search(query, null);
                     long nanos = System.nanoTime() - start;
                     checkAnswer(query, result);
                     if (round >= WARMUP_ROUNDS) {
                         samples.add(new Sample(config, query.number(), round - WARMUP_ROUNDS + 1,
-                                nanos, result.count(), stage.firstFlightCount(query)));
+                                nanos, result.count(), search.firstFlightCount(query)));
                     }
                 }
             }
@@ -76,10 +82,10 @@ public final class Stage1Benchmark {
         threadCounts.add(processors);
         threadCounts.add(2 * processors);
         List<Config> configs = new ArrayList<>();
-        configs.add(new Config("scaling", Stage1.Mode.SEQUENTIAL, 1, 0));
+        configs.add(new Config("scaling", Mode.SEQUENTIAL, 1, 0));
         for (int threads : threadCounts) {
-            configs.add(new Config("scaling", Stage1.Mode.FIXED, threads, 1));
-            configs.add(new Config("scaling", Stage1.Mode.FORKJOIN, threads, Stage1.DEFAULT_THRESHOLD));
+            configs.add(new Config("scaling", Mode.FIXED, threads, 1));
+            configs.add(new Config("scaling", Mode.FORKJOIN, threads, SearchRunner.DEFAULT_THRESHOLD));
         }
         Collections.shuffle(configs, new Random(SHUFFLE_SEED));
         return configs;
@@ -89,9 +95,9 @@ public final class Stage1Benchmark {
         List<Config> configs = new ArrayList<>();
         int lastThreshold = Math.max(16, (firstFlights + 3) / 4);
         for (int threshold = 1; threshold < lastThreshold; threshold *= 2) {
-            configs.add(new Config("threshold", Stage1.Mode.FORKJOIN, processors, threshold));
+            configs.add(new Config("threshold", Mode.FORKJOIN, processors, threshold));
         }
-        configs.add(new Config("threshold", Stage1.Mode.FORKJOIN, processors, lastThreshold));
+        configs.add(new Config("threshold", Mode.FORKJOIN, processors, lastThreshold));
         Collections.shuffle(configs, new Random(SHUFFLE_SEED));
         return configs;
     }
@@ -104,7 +110,7 @@ public final class Stage1Benchmark {
         Map<Config, List<Long>> perConfig = new HashMap<>();
         for (Sample sample : samples) {
             Config config = sample.config();
-            if (sample.query() == HEAVY_QUERY && config.threads() == processors && config.mode() != Stage1.Mode.SEQUENTIAL) {
+            if (sample.query() == HEAVY_QUERY && config.threads() == processors && config.mode() != Mode.SEQUENTIAL) {
                 perConfig.computeIfAbsent(config, ignored -> new ArrayList<>()).add(sample.nanos());
             }
         }
@@ -113,11 +119,11 @@ public final class Stage1Benchmark {
     }
 
     /** Отдельный прогон со счётчиками маршрутов, чтобы сбор статистики не влиял на замер времени. */
-    private void profile(PrintWriter output, Stage1.Query query, String role, Config config) throws Exception {
+    private void profile(PrintWriter output, SearchQuery query, String role, Config config) throws Exception {
         Map<String, Long> counts = new ConcurrentSkipListMap<>();
-        try (Stage1.Runner runner = stage.new Runner(config.mode(), config.threads(), config.threshold())) {
+        try (SearchRunner runner = new SearchRunner(search, config.mode(), config.threads(), config.threshold())) {
             runner.search(query, null);
-            Stage1.SearchResult result = runner.search(query,
+            SearchResult result = runner.search(query,
                     routes -> counts.merge(Thread.currentThread().getName(), routes, Long::sum));
             checkAnswer(query, result);
             if (counts.values().stream().mapToLong(Long::longValue).sum() != result.count()) {
@@ -156,19 +162,19 @@ public final class Stage1Benchmark {
         Files.createDirectories(output);
         Stage1Benchmark benchmark = new Stage1Benchmark(Path.of(args[0]));
         int processors = Runtime.getRuntime().availableProcessors();
-        Stage1.Query heavy = benchmark.queries.stream().filter(query -> query.number() == HEAVY_QUERY)
+        SearchQuery heavy = benchmark.queries.stream().filter(query -> query.number() == HEAVY_QUERY)
                 .findFirst().orElseThrow();
         List<Sample> samples = new ArrayList<>();
         for (Config config : scalingConfigs(processors)) {
             samples.addAll(benchmark.measure(config, benchmark.queries));
         }
-        for (Config config : thresholdConfigs(processors, benchmark.stage.firstFlightCount(heavy))) {
+        for (Config config : thresholdConfigs(processors, benchmark.search.firstFlightCount(heavy))) {
             samples.addAll(benchmark.measure(config, List.of(heavy)));
         }
         writeSamples(output.resolve("samples.csv"), samples);
         try (PrintWriter writer = new PrintWriter(Files.newBufferedWriter(output.resolve("workers.csv")))) {
             writer.println("query,role,mode,threads,threshold,worker,routes");
-            benchmark.profile(writer, heavy, "simplest", new Config("scaling", Stage1.Mode.FIXED, processors, 1));
+            benchmark.profile(writer, heavy, "simplest", new Config("scaling", Mode.FIXED, processors, 1));
             benchmark.profile(writer, heavy, "fastest", fastest(samples, processors));
             if (writer.checkError()) {
                 throw new IOException("Could not write worker data");
