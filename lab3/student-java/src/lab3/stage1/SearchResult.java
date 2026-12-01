@@ -14,20 +14,19 @@ public final class SearchResult {
         return count;
     }
 
-    public boolean sameAnswer(SearchResult other) {
-        return count == other.count && top.equals(other.top);
-    }
-
     List<Route> topRoutes() {
         return List.copyOf(top);
     }
 
-    /** */
     void addCount(long routes) {
         count += routes;
     }
 
-    /**  */
+    /**
+     * Быстрая проверка.
+     * Если в списке больше TOP_LIMIT записей или цена последнего маршрута ниже пердаваемой,
+     * то мы не будем пытаться вмерджить этот маршрут в массив
+     */
     boolean canFitPrice(long price) {
         return top.size() < TOP_LIMIT || price <= top.getLast().price();
     }

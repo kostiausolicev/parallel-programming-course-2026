@@ -42,10 +42,6 @@ public final class RouteSearch {
         return new FirstFlights(origin, destination, flights, start, end);
     }
 
-    public int firstFlightCount(SearchQuery query) {
-        return firstFlights(query).size();
-    }
-
     /** Перебирает первые рейсы диапазона последовательно на текущем потоке. */
     SearchResult searchRange(FirstFlights roots, int start, int end) {
         SearchResult result = new SearchResult();
@@ -101,7 +97,7 @@ public final class RouteSearch {
 
         // Ищем все варианты вылета из аэропорта назначения с ограничением временного окна
         long[] flights = departures.from(airport);
-        int start = lowerBound(flights, earliest)
+        int start = lowerBound(flights, earliest);
         int end = lowerBound(flights, latest + 1);
         for (int i = start; i < end; i++) {
             int next = flightId(flights[i]);

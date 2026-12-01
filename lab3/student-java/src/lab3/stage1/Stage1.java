@@ -14,7 +14,7 @@ public final class Stage1 {
     public static void main(String[] args) throws Exception {
         Path data = Path.of("data");
         int threads = Runtime.getRuntime().availableProcessors();
-        int threshold = SearchRunner.DEFAULT_THRESHOLD;
+        int threshold = 8;
         SearchRunner.Mode mode = SearchRunner.Mode.FIXED;
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
