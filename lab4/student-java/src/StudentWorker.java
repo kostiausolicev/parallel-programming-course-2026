@@ -9,21 +9,21 @@ final class StudentWorker {
     static void map(Broker.Chunk chunk, int partitions, int level, Broker broker) throws Exception {
         Map<String, Long> totals = new HashMap<>();
         for (String rawRow : chunk.rows()) {
-            Parsed row;
+            Order order;
             try {
-                row = handle(rawRow);
+                order = Order.parse(rawRow);
             } catch (IllegalArgumentException ex) {
                 broker.dlq(rawRow);
                 continue;
             }
-            if (!"PAID".equals(row.status)) {
+            if (!"PAID".equals(order.status)) {
                 continue;
             }
             if (level == 1) {
-                int partition = partition(row.category, partitions);
-                broker.append(partition, row.order, row.category, row.amount);
+                int partition = partition(order.category, partitions);
+                broker.append(partition, order.id, order.category, order.amount);
             } else {
-                totals.merge(row.category, row.amount, Long::sum);
+                totals.merge(order.category, order.amount, Long::sum);
             }
         }
         for (var entry : totals.entrySet()) {
@@ -60,27 +60,27 @@ final class StudentWorker {
         }
     }
 
-    private static Parsed handle(String row) {
-        var parsed = row.split(",", -1);
-        if (parsed.length != 4) {
-            throw new IllegalArgumentException("Ожидалось четыре поля заказа");
-        }
-        String order = parsed[0];
-        String category = parsed[1];
-        String amount = parsed[2];
-        String status = parsed[3];
+    private record Order(String id, String category, long amount, String status) {
+        static Order parse(String row) {
+            var parsed = row.split(",", -1);
+            if (parsed.length != 4) {
+                throw new IllegalArgumentException("Ожидалось четыре поля заказа");
+            }
+            String id = parsed[0];
+            String category = parsed[1];
+            String amount = parsed[2];
+            String status = parsed[3];
 
-        if (order.isBlank() || category.isBlank()) {
-            throw new IllegalArgumentException("Не указан номер заказа или категория");
+            if (id.isBlank() || category.isBlank()) {
+                throw new IllegalArgumentException("Не указан номер заказа или категория");
+            }
+            if (amount.isEmpty() || !amount.chars().allMatch(c -> c >= '0' && c <= '9')) {
+                throw new IllegalArgumentException("Сумма должна состоять из цифр");
+            }
+            if (!status.equals("PAID") && !status.equals("PENDING") && !status.equals("CANCELLED")) {
+                throw new IllegalArgumentException("Неизвестный статус заказа");
+            }
+            return new Order(id, category, Long.parseLong(amount), status);
         }
-        if (amount.isEmpty() || !amount.chars().allMatch(c -> c >= '0' && c <= '9')) {
-            throw new IllegalArgumentException("Сумма должна состоять из цифр");
-        }
-        if (!status.equals("PAID") && !status.equals("PENDING") && !status.equals("CANCELLED")) {
-            throw new IllegalArgumentException("Неизвестный статус заказа");
-        }
-        return new Parsed(order, category, Long.parseLong(amount), status);
     }
-
-    private record Parsed(String order, String category, long amount, String status) {}
 }
