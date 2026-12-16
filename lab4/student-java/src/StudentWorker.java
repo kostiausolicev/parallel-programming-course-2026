@@ -1,5 +1,7 @@
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 final class StudentWorker {
     static int partition(String category, int partitions) {
@@ -36,6 +38,7 @@ final class StudentWorker {
 
     static void reduce(int partition, int level, Broker broker) throws Exception {
         Map<String, Long> totals = new HashMap<>();
+        Set<String> processedKeys = new HashSet<>();
         int offset = broker.offset(partition);
         while (true) {
             Broker.Batch batch = broker.read(partition, offset, 64);
@@ -47,7 +50,9 @@ final class StudentWorker {
                 continue;
             }
             for (var record : batch.records()) {
-                totals.merge(record.category(), record.value(), Long::sum);
+                if (level != 4 || processedKeys.add(record.key())) {
+                    totals.merge(record.category(), record.value(), Long::sum);
+                }
                 offset = record.offset() + 1;
             }
             broker.commit(partition, offset);
