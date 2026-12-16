@@ -1,0 +1,242 @@
+assignment #1 387.787 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 32 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=32)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[0, 0, 0, 0, 0, 0, 0, 0, 150, 0, 150, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 0, 150, 0, 0, 0, 0, 150, 0, 0, 300]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #1 1728.716 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 32 --seed 404
+1. заказы (seed=404, map=4, partitions=32)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[0, 0, 0, 0, 0, 0, 0, 0, 4169, 0, 4118, 4151, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4138, 0, 4214, 0, 0, 0, 0, 4244, 0, 0, 8388]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #1 1674.688 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 16 --seed 404
+1. заказы (seed=404, map=4, partitions=16)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[0, 0, 0, 0, 0, 4138, 0, 4214, 4169, 0, 4118, 4151, 4244, 0, 0, 8388]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #1 295.739 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 16 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=16)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[0, 0, 0, 0, 0, 150, 0, 150, 150, 0, 150, 150, 150, 0, 0, 300]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #1 1669.355 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 8 --seed 404
+1. заказы (seed=404, map=4, partitions=8)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[4169, 0, 4118, 4151, 4244, 4138, 0, 12602]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #1 295.833 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 2 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=2)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[450, 750]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #1 1820.907 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 4 --seed 404
+1. заказы (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[8413, 4138, 4118, 16753]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #1 346.345 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 8 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=8)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[150, 0, 150, 150, 150, 150, 0, 450]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #1 363.446 ms  ./student-java/run.sh --level 4 --map-workers 4 --partitions 4 --seed 404
+4. повторная доставка (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1233  по партициям=[306, 156, 156, 615]  DLQ=17 (уникальных 15)  повторных выдач=6
+  обрывы: chunk_0010 на APPEND, chunk_0042 на ACK, chunk_0055 на APPEND, chunk_0084 на ACK, chunk_0105 на APPEND, chunk_0126 на ACK
+  chunk_0042/books: попытка=1 tag=43 → shuffle[2][42] key=chunk_0042:books value=433137
+  chunk_0042/books: попытка=2 tag=47 → shuffle[2][46] key=chunk_0042:books value=433137
+PASS — 20 баллов
+
+assignment #1 344.858 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 4 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[300, 150, 150, 600]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #1 1720.201 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 1 --seed 404
+1. заказы (seed=404, map=4, partitions=1)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[33422]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #1 291.945 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 1 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=1)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[1200]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #1 2132.405 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 2 --seed 404
+1. заказы (seed=404, map=4, partitions=2)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[12531, 20891]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #2 1841.582 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 1 --seed 404
+1. заказы (seed=404, map=4, partitions=1)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[33422]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #2 422.052 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 8 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=8)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[150, 0, 150, 150, 150, 150, 0, 450]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #2 366.564 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 2 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=2)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[450, 750]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #2 296.674 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 1 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=1)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[1200]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #2 1929.520 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 4 --seed 404
+1. заказы (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[8413, 4138, 4118, 16753]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #2 2309.623 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 8 --seed 404
+1. заказы (seed=404, map=4, partitions=8)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[4169, 0, 4118, 4151, 4244, 4138, 0, 12602]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #2 1933.665 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 2 --seed 404
+1. заказы (seed=404, map=4, partitions=2)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[12531, 20891]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #2 359.083 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 16 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=16)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[0, 0, 0, 0, 0, 150, 0, 150, 150, 0, 150, 150, 150, 0, 0, 300]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #2 296.225 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 4 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[300, 150, 150, 600]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #2 1733.945 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 16 --seed 404
+1. заказы (seed=404, map=4, partitions=16)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[0, 0, 0, 0, 0, 4138, 0, 4214, 4169, 0, 4118, 4151, 4244, 0, 0, 8388]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #2 367.600 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 32 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=32)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[0, 0, 0, 0, 0, 0, 0, 0, 150, 0, 150, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 0, 150, 0, 0, 0, 0, 150, 0, 0, 300]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #2 372.490 ms  ./student-java/run.sh --level 4 --map-workers 4 --partitions 4 --seed 404
+4. повторная доставка (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1233  по партициям=[306, 156, 156, 615]  DLQ=17 (уникальных 15)  повторных выдач=6
+  обрывы: chunk_0010 на APPEND, chunk_0042 на ACK, chunk_0055 на APPEND, chunk_0084 на ACK, chunk_0105 на APPEND, chunk_0126 на ACK
+  chunk_0042/books: попытка=1 tag=43 → shuffle[2][42] key=chunk_0042:books value=433137
+  chunk_0042/books: попытка=2 tag=47 → shuffle[2][48] key=chunk_0042:books value=433137
+PASS — 20 баллов
+
+assignment #2 1852.081 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 32 --seed 404
+1. заказы (seed=404, map=4, partitions=32)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[0, 0, 0, 0, 0, 0, 0, 0, 4169, 0, 4118, 4151, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4138, 0, 4214, 0, 0, 0, 0, 4244, 0, 0, 8388]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #3 362.601 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 16 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=16)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[0, 0, 0, 0, 0, 150, 0, 150, 150, 0, 150, 150, 150, 0, 0, 300]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #3 367.551 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 32 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=32)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[0, 0, 0, 0, 0, 0, 0, 0, 150, 0, 150, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 0, 150, 0, 0, 0, 0, 150, 0, 0, 300]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #3 353.504 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 8 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=8)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[150, 0, 150, 150, 150, 150, 0, 450]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #3 1848.961 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 16 --seed 404
+1. заказы (seed=404, map=4, partitions=16)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[0, 0, 0, 0, 0, 4138, 0, 4214, 4169, 0, 4118, 4151, 4244, 0, 0, 8388]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #3 348.951 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 2 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=2)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[450, 750]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #3 1931.440 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 2 --seed 404
+1. заказы (seed=404, map=4, partitions=2)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[12531, 20891]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #3 367.444 ms  ./student-java/run.sh --level 4 --map-workers 4 --partitions 4 --seed 404
+4. повторная доставка (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1233  по партициям=[306, 156, 156, 615]  DLQ=17 (уникальных 15)  повторных выдач=6
+  обрывы: chunk_0010 на APPEND, chunk_0042 на ACK, chunk_0055 на APPEND, chunk_0084 на ACK, chunk_0105 на APPEND, chunk_0126 на ACK
+  chunk_0042/books: попытка=1 tag=43 → shuffle[2][45] key=chunk_0042:books value=433137
+  chunk_0042/books: попытка=2 tag=49 → shuffle[2][49] key=chunk_0042:books value=433137
+PASS — 20 баллов
+
+assignment #3 348.761 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 1 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=1)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[1200]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
+
+assignment #3 2049.249 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 32 --seed 404
+1. заказы (seed=404, map=4, partitions=32)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[0, 0, 0, 0, 0, 0, 0, 0, 4169, 0, 4118, 4151, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4138, 0, 4214, 0, 0, 0, 0, 4244, 0, 0, 8388]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #3 1988.590 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 8 --seed 404
+1. заказы (seed=404, map=4, partitions=8)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[4169, 0, 4118, 4151, 4244, 4138, 0, 12602]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #3 1881.567 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 4 --seed 404
+1. заказы (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[8413, 4138, 4118, 16753]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #3 1933.667 ms  ./student-java/run.sh --level 1 --map-workers 4 --partitions 1 --seed 404
+1. заказы (seed=404, map=4, partitions=1)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=33422  по партициям=[33422]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 40 баллов
+
+assignment #3 359.671 ms  ./student-java/run.sh --level 2 --map-workers 4 --partitions 4 --seed 404
+2. локальные суммы (seed=404, map=4, partitions=4)
+  отчёт (коп.): beauty=43245410, books=41662987, clothing=42029128, electronics=43276837, groceries=41605563, home=41419371, sports=42760706, toys=41805343
+  PAID=33422  shuffle=1200  по партициям=[300, 150, 150, 600]  DLQ=0 (уникальных 0)  повторных выдач=0
+PASS — 20 баллов
