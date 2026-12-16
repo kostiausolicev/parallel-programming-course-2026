@@ -7,12 +7,23 @@ final class StudentWorker {
     }
 
     static void map(Broker.Chunk chunk, int partitions, int level, Broker broker) throws Exception {
+        Map<String, Long> totals = new HashMap<>();
         for (String rawRow : chunk.rows()) {
             var row = handle(rawRow);
-            if ("PAID".equals(row.status)) {
+            if (!"PAID".equals(row.status)) {
+                continue;
+            }
+            if (level == 1) {
                 int partition = partition(row.category, partitions);
                 broker.append(partition, row.order, row.category, row.amount);
+            } else {
+                totals.merge(row.category, row.amount, Long::sum);
             }
+        }
+        for (var entry : totals.entrySet()) {
+            String category = entry.getKey();
+            String key = chunk.id() + ":" + category;
+            broker.append(partition(category, partitions), key, category, entry.getValue());
         }
         broker.ack(chunk.tag());
     }
